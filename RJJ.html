@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speaker Cleaner</title>
+    <link rel="icon" href="speaker.png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            /* Fix 2: Corrected property name */
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        /* Background and Centering */
+        .hero-section {
+            height: 100vh;
+            /* Using a placeholder speaker image */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('rjj1.png') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .top-text {
+            color: white;
+            font-size: 3rem;
+            letter-spacing: 5px;
+            margin-bottom: 50px;
+        }
+
+        /* Button Styling */
+        #playPauseBtn {
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            background: #007bff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        #playPauseBtn:hover {
+            background: #0056b3;
+            transform: scale(1.05);
+        }
+
+        #playPauseBtn.playing {
+            background: #ff4757;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">RJJ</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+        </div>
+    </nav>
+
+    <main class="hero-section">
+        <div class="content-wrapper">
+            <h1 class="top-text">SPEAKER CLEANER</h1>
+            
+            <div class="controls">
+                <button id="playPauseBtn">PLAY</button>
+                <audio id="cleanerAudio" loop>
+                    <source src="speaker.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const audio = document.getElementById('cleanerAudio');
+        const btn = document.getElementById('playPauseBtn');
+
+        btn.addEventListener('click', () => {
+            if (audio.paused) {
+                // play() returns a promise, good to catch errors if file is missing
+                audio.play().catch(e => console.error("Error playing audio: ", e));
+                btn.textContent = 'PAUSE';
+                btn.classList.add('playing');
+            } else {
+                audio.pause();
+                btn.textContent = 'PLAY';
+                btn.classList.remove('playing');
+            }
+        });
+    </script>
+</body>
+</html>
